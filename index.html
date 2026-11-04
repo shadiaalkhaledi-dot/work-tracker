@@ -1062,6 +1062,7 @@ select.pl-in{cursor:pointer}
   details.capture>*:not(summary){margin-top:8px;}
   .briefing .stats{display:flex;gap:26px;padding:11px 20px 9px;margin:0;background:transparent;border:none;flex-wrap:wrap;}
   .briefing .stat{display:flex;align-items:baseline;gap:7px;min-width:0;padding:0;background:none;border:none;box-shadow:none;}
+  @media (max-width:640px){.briefing .stats{gap:8px 18px;padding:10px 14px 8px;}.briefing .stat{flex:0 0 auto;}}
   .briefing .stat .n{font-size:17px;}
   .briefing .stat .l{font-size:10.5px;}
   .legend-box{margin:6px 0 0;}
@@ -2440,6 +2441,68 @@ footer{border-top:1px solid var(--border-soft);margin-top:34px;padding-top:16px;
 .pcnb-osec{max-width:180px;display:block;}
 .pcnb-obody .pcnb-nedit{display:block;margin-top:10px;}
 @media (max-width:640px){.pcnb-oedit{margin-left:0;}}
+
+/* 2026-11-04 — evidence chips, project home, walk mode */
+.src-chip{display:inline-block;font-size:10.5px;font-weight:600;line-height:1.5;padding:0 6px;margin:0 6px 0 2px;border-radius:9px;border:1px solid var(--border);color:var(--muted);background:var(--card);white-space:nowrap;vertical-align:1px;text-decoration:none;}
+a.src-chip{color:var(--teal);border-color:var(--teal);}
+a.src-chip:hover{background:var(--teal);color:#fff;}
+.src-email{border-color:#8aa7c4;color:#4f7396;}.src-teams{border-color:#9a8cc4;color:#6a5a9e;}
+.src-onware,.src-ca{border-color:#c49a6c;color:#8f6a3f;}.src-planner{border-color:#7fae8f;color:#4c7d5c;}
+.src-checkin{border-color:var(--gold);color:#8a6a1a;}
+.home-wrap{max-width:980px;}
+.home-head{display:flex;align-items:center;gap:12px;margin:4px 0 6px;}
+.home-dot{width:12px;height:12px;border-radius:50%;flex:0 0 auto;}
+.home-head h2{margin:0;font-size:26px;}
+.home-sub{color:var(--muted);font-size:13px;margin:0 0 16px;}
+.home-stats{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 18px;font-size:13px;color:var(--muted);}
+.home-stats b{font-size:20px;color:var(--text);margin-right:5px;}
+.home-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;}
+.home-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;}
+.home-card h3{margin:0 0 10px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);}
+.home-row{display:flex;gap:8px;align-items:baseline;padding:4px 0;font-size:13px;border-top:1px solid var(--border-soft);cursor:default;}
+.home-row:first-of-type{border-top:none;}
+.home-row.click{cursor:pointer;}.home-row.click:hover{background:var(--border-soft);}
+.home-row .hr-d{min-width:86px;color:var(--muted);font-variant-numeric:tabular-nums;}
+.home-row .hr-n{margin-left:auto;color:var(--muted);white-space:nowrap;}
+.home-note{margin-top:14px;}
+.home-note summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--teal);}
+.home-md h3{font-size:15px;margin:14px 0 6px;text-transform:none;letter-spacing:0;color:var(--text);}
+.home-md h4{font-size:13.5px;margin:12px 0 4px;}
+.home-md p,.home-md li{font-size:13px;line-height:1.55;}
+.home-md ul{margin:4px 0 8px 18px;padding:0;}
+.home-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;}
+.home-tile{text-align:left;background:var(--card);border:1px solid var(--border);border-left:5px solid var(--gold);border-radius:12px;padding:14px 16px;cursor:pointer;font:inherit;color:inherit;}
+.home-tile:hover{border-color:var(--teal);}
+.home-tile b{display:block;font-size:16px;margin-bottom:4px;}
+.home-tile span{font-size:12.5px;color:var(--muted);}
+.walk-wrap{max-width:760px;}
+.walk-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin:0 0 12px;}
+.walk-top b{font-size:20px;}
+.walk-bar{height:5px;border-radius:3px;background:var(--border-soft);overflow:hidden;margin:0 0 16px;}
+.walk-bar i{display:block;height:100%;background:var(--teal);}
+.walk-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 20px;}
+.walk-where{font-size:11.5px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;}
+.walk-title{font-size:18px;font-weight:650;margin:6px 0 8px;cursor:pointer;}
+.walk-meta{font-size:13px;color:var(--muted);margin:0 0 10px;}
+.walk-next{font-size:13px;margin:0 0 12px;color:var(--teal);}
+.walk-ev{border-top:1px solid var(--border-soft);padding:8px 0 2px;}
+.walk-ev .we{font-size:12.5px;line-height:1.5;padding:4px 0;}
+.walk-ev .we-d{color:var(--muted);margin-right:6px;font-variant-numeric:tabular-nums;}
+.walk-btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;}
+.walk-btns button{font:inherit;font-size:13px;font-weight:600;padding:7px 14px;border-radius:9px;border:1px solid var(--border);background:var(--card);cursor:pointer;}
+.walk-btns button.on{border-color:var(--teal);color:var(--teal);}
+.walk-btns .wb-close{border-color:var(--teal);}
+.walk-ask{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;}
+.walk-ask input{flex:1;min-width:200px;font:inherit;font-size:16px;padding:7px 10px;border:1px solid var(--border);border-radius:8px;}
+.walk-ask button{font:inherit;font-weight:600;padding:7px 14px;border-radius:8px;border:none;background:var(--teal);color:#fff;cursor:pointer;}
+.walk-done{font-size:12.5px;color:var(--muted);margin-top:14px;}
+.walk-badge{display:inline-block;min-width:16px;padding:0 5px;margin-left:4px;border-radius:8px;background:var(--terracotta);color:#fff;font-size:10.5px;line-height:16px;text-align:center;}
+.walk-inbox{border-left:4px solid var(--terracotta);}
+.walk-checked{font-size:12px;color:var(--muted);margin:0 0 10px;line-height:1.55;}
+.walk-checked b{display:block;color:var(--text);font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px;}
+.walk-quote{font-size:13.5px;line-height:1.55;margin:0 0 10px;padding:8px 12px;background:var(--border-soft);border-radius:8px;}
+.walk-sel{flex:1 1 100%;font:inherit;font-size:16px;padding:7px 8px;border:1px solid var(--border);border-radius:8px;max-width:100%;}
+@media (max-width:640px){.walk-card{padding:14px;}.walk-title{font-size:16px;}.home-head h2{font-size:21px;}}
 </style>
 </head>
 <body>
@@ -2450,9 +2513,11 @@ footer{border-top:1px solid var(--border-soft);margin-top:34px;padding-top:16px;
       <span class="brand">Work Tracker <small id="dataFreshness" class="freshness-chip"></small></span>
       <div class="control-group" id="viewToggle">
         <button data-view="now" class="active" onclick="setView('now')" title="Now — the plan, what moved, what has gone quiet">Now</button>
+        <button data-view="home" onclick="setView('home')" title="Project — one project's page: its work, dates, team and note">Project</button>
         <button data-view="board" onclick="setView('board')">Board</button>
         <button data-view="court" onclick="setView('court')" title="People — the roster, and what each person owes or is owed">People</button>
         <button data-view="registers" onclick="setView('registers')" title="Registers — addenda and RFIs">Registers</button>
+        <button data-view="walk" onclick="setView('walk')" title="Walk — the check-in, one open item at a time">Walk</button>
         <button data-view="history" onclick="setView('history')">History</button>
         <button data-view="guide" class="guide-btn" onclick="setView('guide')" title="Guide — how the tracker thinks">?</button>
       </div>
@@ -2633,6 +2698,8 @@ footer{border-top:1px solid var(--border-soft);margin-top:34px;padding-top:16px;
       <details class="ca-vault"><summary>RFIs tracked as work items in the vault — aging first</summary><div id="rfiRegView"></div></details></div>
     <div id="regPanePkg" style="display:none"><div class="sec-lead">Packages — where each one stands</div><div id="overviewView"></div></div>
   </div>
+  <div id="homeView" style="display:none"></div>
+  <div id="walkView" style="display:none"></div>
   <div id="historyView" style="display:none">
     <div class="regtabs" id="histTabs">
       <button type="button" data-hist="all" class="active" onclick="setHistTab('all')">Everything</button>
@@ -2916,6 +2983,8 @@ function setProject(p){
   // a browser rather than by any test — jsdom does not care what a chip says.
   renderPickers();
   if(typeof buildMyWork==='function')buildMyWork();
+  var _hv=document.getElementById('homeView');if(_hv&&_hv.style.display!=='none')buildHomeView();
+  var _wv=document.getElementById('walkView');if(_wv&&_wv.style.display!=='none'){WALK.skip={};buildWalkView();}
   setStatus(PROJECT?('Showing '+PROJECT+' only.'):'Showing every project.');
 }
 var ITEM_DETAILS = {};
@@ -2986,11 +3055,13 @@ var VIEW_HEADINGS = {
   package:'One package — its dates, questions, work and history',
   registers:'Registers — BID: addenda, PCN / SI · CA: RFIs, submittals',
   history:'What happened so far',
+  home:'Project \u2014 its work, dates, team and note',
+  walk:'Check-in walk \u2014 one open item at a time',
   guide:'How the tracker thinks — the journey of an item'
 };
 var activeHorizons = {}, activeActions = {}, activeAgency = {}, activeImpact = {};
 var MILESTONES = [], STAKEHOLDERS = [], DECISIONS = [], THREADS = [], ORGANISATIONS = [];
-var VIEW_IDS = {now:'nowView',program:'programView',status:'statusView',discipline:'disciplineView',topics:'topicsView',rfis:'rfiBoardView',package:'packageView',court:'courtView',registers:'registersView',history:'historyView',guide:'guideView'};
+var VIEW_IDS = {home:'homeView',walk:'walkView',now:'nowView',program:'programView',status:'statusView',discipline:'disciplineView',topics:'topicsView',rfis:'rfiBoardView',package:'packageView',court:'courtView',registers:'registersView',history:'historyView',guide:'guideView'};
 // Schedule is gone: its ten forward rows sit on the Board's package sub-heads and the Now
 // strip, its 24 submitted rows were already in the History stream. Old names still resolve.
 var VIEW_ALIASES = {people:'court',milestones:'registers',overview:'registers',progress:'registers',upcoming:'now',schedule:'registers',threads:'topics',registers2:'registers'};
@@ -3275,8 +3346,9 @@ function renderItem(itemData){
     var detB=ITEM_DETAILS[itemData.id];
     var reason='';
     if(detB&&detB.updates&&detB.updates.length){
-      for(var rb=detB.updates.length-1;rb>=0;rb--){
-        var ut=detB.updates[rb];var bi=ut.indexOf('|');var utxt=bi>-1?ut.slice(bi+1):ut;
+      var _nf=updatesNewestFirst(detB);
+      for(var rb=0;rb<_nf.length;rb++){
+        var ut=_nf[rb];var bi=ut.indexOf('|');var utxt=bi>-1?ut.slice(bi+1):ut;
         utxt=cleanUpdateText(utxt);
         if(utxt){reason=utxt;break;}
       }
@@ -3371,14 +3443,15 @@ function renderItem(itemData){
       var bar=upd.indexOf('|');var ds=bar>-1?upd.slice(0,bar):'';var txt=bar>-1?upd.slice(bar+1):upd;
       var entry=document.createElement('div');entry.className='tl-entry';
       if(ds){var sp=document.createElement('span');sp.className='tl-date';sp.textContent=ds;entry.appendChild(sp);}
-      entry.appendChild(document.createTextNode(txt));tlWrap.appendChild(entry);
+      var _ch=srcChip(UPD_META[upd]);if(_ch)entry.appendChild(_ch);
+      entry.appendChild(document.createTextNode(dropLead(txt,UPD_META[upd])));tlWrap.appendChild(entry);
     });
     tlBtn.addEventListener('click',function(){var open=tlWrap.classList.toggle('tl-open');tlBtn.classList.toggle('tl-open',open);});
     more.appendChild(tlBtn);more.appendChild(tlWrap);
   }
   // ---- movement age: stale chip (5d+ quiet) or fresh dot (moved in last 24h) ----
   var lastMove=null;
-  if(det&&det.updates&&det.updates.length){var lm2=det.updates[det.updates.length-1].split('|')[0];if(/^\d{4}-\d{2}-\d{2}$/.test(lm2))lastMove=lm2;}
+  if(det&&det.updates&&det.updates.length){var lm2=(newestUpdate(det)||'').split('|')[0];if(/^\d{4}-\d{2}-\d{2}$/.test(lm2))lastMove=lm2;}
   if(!lastMove&&itemData.date)lastMove=itemData.date;
   if(itemData.status!=='completed'&&itemData.status!=='watch'&&lastMove){
     var ageDays=Math.floor((Date.now()-new Date(lastMove+'T00:00:00').getTime())/86400000);
@@ -4013,6 +4086,8 @@ function setView(view){
   if(showKey==='package')buildPackageView();
   if(showKey==='court')buildCourtView();
   if(showKey==='registers'){buildOverviewView();buildAddendumRegister();buildRfiRegister();setRegTab(regTab);}
+  if(showKey==='home')buildHomeView();
+  if(showKey==='walk')buildWalkView();
   if(showKey==='history'){buildFlowStrip();buildHistoryView();renderCompleted(LAST_DATA);setHistTab(histTab);}
   buildImpactChips();
   applySearchFilter();
@@ -4827,7 +4902,7 @@ function addCapture(){
   if(!API_URL||API_URL.indexOf('PASTE_')===0){queueLocally(payload);refreshBoard();setStatus('Added to the board ('+queueCount()+' pending). Click “Copy for check-in” to sync with Claude.');return;}
   sendToSheet(payload,function(ok){if(ok)setStatus('Saved to your tracker sheet — tell Claude to sync next session.');else{queueLocally(payload);setStatus('Could not reach the sheet — saved locally, will retry.');}});
 }
-function typeLabel(type){return type==='answer'?'Answered \u2192':type==='addendum'?'Addendum +':type==='unaddendum'?'Addendum \u2013':type==='note'?'Note':type==='complete'?'Done':type==='blocker'?'Blocker':type==='watch'?'Watch':type==='subtask'?'Subtask':type==='stepdone'?'Step done':type==='court'?'Court \u2192':type==='topic'?'Topic \u2192':type==='due'?'Due \u2192':type==='delegate'?'Delegate \u2192':type==='image'?'Picture':type==='inquiry'?'Bid inquiry':type==='rfistate'?'RFI state \u2192':type==='addmeta'?'Addendum field \u2192':type==='sheet'?'Sheet +':type==='produces'?'Addendum state \u2192':'New';}
+function typeLabel(type){if(type==='walk')return 'Walk \u2192';if(type==='triage')return 'Inbox \u2192';return type==='answer'?'Answered \u2192':type==='addendum'?'Addendum +':type==='unaddendum'?'Addendum \u2013':type==='note'?'Note':type==='complete'?'Done':type==='blocker'?'Blocker':type==='watch'?'Watch':type==='subtask'?'Subtask':type==='stepdone'?'Step done':type==='court'?'Court \u2192':type==='topic'?'Topic \u2192':type==='due'?'Due \u2192':type==='delegate'?'Delegate \u2192':type==='image'?'Picture':type==='inquiry'?'Bid inquiry':type==='rfistate'?'RFI state \u2192':type==='addmeta'?'Addendum field \u2192':type==='sheet'?'Sheet +':type==='produces'?'Addendum state \u2192':'New';}
 function formatTs(ts){if(!ts)return'';var d=new Date(ts);if(isNaN(d.getTime()))return'';return d.toLocaleDateString(undefined,{month:'short',day:'numeric'})+' · '+d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});}
 
 function renderPendingRow(payload){updateCaptureSummary();var list=document.getElementById('pendingList');var empty=list.querySelector('.pending-empty');if(empty)empty.remove();var row=document.createElement('div');row.className='pending-row';renderPendingRowView(row,payload);list.appendChild(row);}
@@ -4955,6 +5030,7 @@ function rebuildPendingList(){updateCaptureSummary();
 // edit is a tombstone plus a new op — so the merge has no conflict to resolve.
 var SYNC={url:'',key:'',room:'work-tracker',on:false,since:0,timer:null,at:0,err:'',n:0,via:'',idle:0};
 var REMOTE_Q=[];      // ops authored in another browser
+var FOLDED={};        // op ids the vault already holds — data.folded, from folded_ops.json
 var QCACHE=null;      // merged view, rebuilt on any write or pull
 function syncWho(){
   var w='';try{w=localStorage.getItem('wt-who')||'';}catch(e){}
@@ -4968,19 +5044,28 @@ function writeLocalQueue(q){try{localStorage.setItem(localQueueKey(),JSON.string
 function readLocalQueue(){try{return JSON.parse(localStorage.getItem(localQueueKey())||'[]');}catch(e){return[];}}
 // The merge: newest-first by id, tombstones removed, then chronological. An op with no id is a
 // capture made before the store existed — it keeps working, it just cannot be voided remotely.
+var INBOX_Q=[];      // pre-pull findings still waiting for an answer — never counted as captures
 function readQueue(){
   if(QCACHE)return QCACHE;
   var all=readLocalQueue().concat(REMOTE_Q||[]);
-  var byId={},voided={},out=[];
+  var byId={},voided={},out=[],inbox={};
   all.forEach(function(p){
     if(!p)return;
+    // folded = already in the vault; re-applying it would only paint stale values over newer ones
+    if(p.id&&FOLDED[p.id])return;
+    if(p.type==='inbox'){if(p.id)inbox[p.id]=p;return;}
     if(p.type==='_void'){if(p.voids)voided[p.voids]=1;return;}
     if(p.id){if(!byId[p.id]||(p.rev||0)>(byId[p.id].rev||0))byId[p.id]=p;}
     else out.push(p);
   });
   Object.keys(byId).forEach(function(k){if(!voided[k])out.push(byId[k]);});
   out.sort(function(a,b){return (a.ts||'')<(b.ts||'')?-1:1;});
-  QCACHE=out;return out;
+  var answered={};out.forEach(function(o){if(o.type==='triage'&&o.inboxId)answered[o.inboxId]=1;});
+  var cutoff=new Date(Date.now()-21*86400000).toISOString();
+  INBOX_Q=Object.keys(inbox).map(function(k){return inbox[k];})
+    .filter(function(o){return !answered[o.id]&&!voided[o.id]&&(o.ts||'')>=cutoff;})
+    .sort(function(a,b){return (a.when||a.ts||'')<(b.when||b.ts||'')?-1:1;});
+  QCACHE=out;setTimeout(walkBadge,0);return out;
 }
 function syncConfigure(d){
   var cfg=(d&&d.sync)||null;
@@ -5145,7 +5230,7 @@ function syncPull(first){
         if(!o||!o.id||seen[o.id])return;
         // my own ops come back on the next pull; the local copy already has them
         if(o.by&&mine&&o.by===mine&&o.type!=='_void')return;
-        REMOTE_Q.push(o);seen[o.id]=1;fresh++;
+        REMOTE_Q.push(o);seen[o.id]=1;if(!FOLDED[o.id])fresh++;
       });
       // `since` is an OPAQUE cursor — store whatever came back and echo it. Under KV it is a
       // deliberately lagged clock, under the Durable Object a row id, and a fresh room answers 0.
@@ -5869,7 +5954,12 @@ function buildAddendumRegister(){
   // actually rides it — issued and closed is not the same as gone.
   var _rides={};
   laneItems().forEach(function(i){if(i.addendum)_rides[addKey(i.pkg,i.addendum)]=1;});
+  // milestone rows carry no program; their package key does. Read it off EVERY item, not the
+  // project-filtered list, so a Concourse B instrument never mints a card under another project.
+  var _keyProg={};(BASE_ITEMS||[]).concat(window.LANE_ITEMS||[]).forEach(function(i){
+    if(i.pkgKey&&i.program&&!_keyProg[i.pkgKey])_keyProg[i.pkgKey]=i.program;});
   MILESTONES.forEach(function(m){
+    if(PROJECT&&(_keyProg[m.key]||'')!==PROJECT)return;
     (m.rows||[]).forEach(function(r){
       // `\w+` matched the next word after "addendum", so a row whose PROSE said "...no longer has
       // an addendum to ride" minted an instrument called "to" and drew it a chip. A milestone names
@@ -5884,7 +5974,11 @@ function buildAddendumRegister(){
         if(!groups[k]){groups[k]={pkg:pkgLabel,program:'',num:addNum(tok),items:[]};order.push(k);}});
     });
   });
-  if(!order.length)return;
+  if(!order.length){
+    if(PROJECT){var em=document.createElement('p');em.className='ca-empty';
+      em.textContent=PROJECT+' has no '+(REG_KIND==='pcn'?'PCNs or SIs':'addenda')+' yet \u2014 registers are per project.';
+      c.appendChild(em);}
+    return;}
   // ── the order the eye meets things ────────────────────────────────────────────────────────
   // Was: filters, two paragraphs of prose, the addendum picker, the view tabs, and only then the
   // gate — fourteen bands of chrome before the first row of work, every one of them the same
@@ -6688,6 +6782,12 @@ function buildCaRegister(scope){
   var S=CA_SCOPES[scope],F=CA_F[scope];
   var c=document.getElementById(S.host);if(!c)return;c.innerHTML='';
   var d=caData();
+  var caProg=(d&&d.program)||'Concourse B';
+  if(PROJECT&&PROJECT!==caProg){
+    c.innerHTML='<p class="ca-empty">The CA register is '+caProg+'\u2019s \u2014 Onware and the CA tracker. '
+      +PROJECT+' has no CA register yet; it gets one when it reaches construction.</p>';
+    return;
+  }
   if(!d||!(d.rows||[]).length){
     c.innerHTML='<p class="ca-empty">No CA register yet. At check-in: <code>python ca_import.py "YYC Concourse-B_Tracker_CA.xlsx"</code>, then publish.</p>';
     return;
@@ -7068,6 +7168,7 @@ function renderSessionData(d){
       var tISO=isoToday();
       var best=null;MILESTONES.forEach(function(m){if(m.next&&/^\d{4}-\d{2}-\d{2}$/.test(m.next.date)&&m.next.date>=tISO&&(!best||m.next.date<best))best=m.next.date;});
       if(best){sprintEnd=best;d.meta.sprintEnd=best;d.meta.sprintEndLabel=new Date(best+'T00:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'});}
+      else{sprintEnd=null;}   // a past sprint with nothing to replace it is not a sprint
     }
     if(sprintEnd){window.SPRINT_END_DATE=sprintEnd;var sc=document.getElementById('sprintChip');if(sc&&d.meta.sprintEndLabel)sc.textContent='Before '+d.meta.sprintEndLabel;var ssl=document.getElementById('statSprintEndLabel');if(ssl&&d.meta.sprintEndLabel)ssl.textContent='on the '+d.meta.sprintEndLabel+' sprint';}
     if(d.meta.generated){
@@ -7329,9 +7430,9 @@ function projectStats(p){
   var all=(BASE_ITEMS||[]).concat(window.LANE_ITEMS||[]);
   var mine=all.filter(function(i){return !p||((i.program||'')===p);});
   var open=mine.filter(function(i){return i.status!=='completed';});
-  var soon=null;
-  open.forEach(function(i){if(i.due&&(!soon||i.due<soon))soon=i.due;});
-  return {n:open.length,soon:soon};
+  var soon=null,late=0,today=isoToday();
+  open.forEach(function(i){if(!i.due)return;if(i.due<today){late++;return;}if(!soon||i.due<soon)soon=i.due;});
+  return {n:open.length,soon:soon,late:late};
 }
 function openProjectPicker(){
   var old=document.getElementById('projOverlay');if(old)old.remove();
@@ -7343,14 +7444,16 @@ function openProjectPicker(){
   sub.textContent='Everything on the page follows this. You can switch any time from the top.';
   box.appendChild(sub);
   var grid=document.createElement('div');grid.className='proj-grid';
-  var opts=[''].concat(projectsList());
+  // busiest first; a programme with nothing open goes last and quieter, still one click away
+  var opts=[''].concat(projectsList().slice().sort(function(a,b){return projectStats(b).n-projectStats(a).n;}));
   opts.forEach(function(pj){
     var st=projectStats(pj);
     var t=document.createElement('button');t.type='button';
     t.className='proj-tile'+(pj===PROJECT?' on':'');
     var nm=document.createElement('b');nm.textContent=pj||'All projects';t.appendChild(nm);
     var c=document.createElement('span');c.className='proj-n';
-    c.textContent=st.n+' open'+(st.soon?('  \u00b7  next '+st.soon):'');
+    c.textContent=st.n+' open'+(st.late?('  \u00b7  '+st.late+' overdue'):'')+(st.soon?('  \u00b7  next '+st.soon):'');
+    if(pj&&!st.n)t.style.opacity='0.55';
     t.appendChild(c);
     if(!pj){var note=document.createElement('span');note.className='proj-note';
       note.textContent='every programme at once';t.appendChild(note);}
@@ -7464,6 +7567,31 @@ function applyPendingOverlay(){
         var dr=details[items[r3].id]=details[items[r3].id]||{next:null,subtasks:[],updates:[]};
         dr.updates.push(ds+'|state \u2192 '+m3[1]+(p.by?' ('+p.by+')':'')+' \u23f3 pending check-in');
         break;}}
+    }else if(p.type==='triage'&&p.action==='new'){
+      var nid='pending-'+i;
+      items.push({id:nid,title:p.title||'(untitled)',status:'open',program:p.program||'',pkg:p.pkg||'',priority:'low',pendingLocal:true,court:'You'});
+      details[nid]={next:null,subtasks:[],updates:[ds+'|From the inbox ('+(p.from||'')+', '+(p.chan||'')+') \u2014 folds into the vault at check-in']};
+    }else if(p.type==='triage'&&(p.action==='close'||p.action==='redate')&&p.itemRef){
+      for(var tc2=0;tc2<items.length;tc2++){if(items[tc2].title.slice(0,60)!==p.itemRef.slice(0,60))continue;
+        var tcd=details[items[tc2].id]=details[items[tc2].id]||{next:null,subtasks:[],updates:[]};
+        if(p.action==='close'){items[tc2].pendingComplete=true;tcd.updates.push(ds+'|\u2713 closed from the inbox \u2014 '+(p.settled||'')+' \u23f3 pending check-in');}
+        else if(/^\d{4}-\d{2}-\d{2}$/.test(p.due||'')){items[tc2].due=p.due;tcd.updates.push(ds+'|re-dated to '+p.due+' from the inbox \u23f3 pending check-in');}
+        break;}
+    }else if(p.type==='triage'&&p.action==='update'&&p.itemRef){
+      for(var tr2=0;tr2<items.length;tr2++){if(items[tr2].title.slice(0,60)!==p.itemRef.slice(0,60))continue;
+        var trd=details[items[tr2].id]=details[items[tr2].id]||{next:null,subtasks:[],updates:[]};
+        trd.updates.push(((p.when||'').slice(0,10)||ds)+'|('+(p.from||'')+', '+(p.chan||'')+') '+String(p.text||'').slice(0,300)+' \u23f3 pending check-in');break;}
+    }else if(p.type==='triage'){
+    }else if(p.type==='walk'&&p.itemRef){
+      for(var w2=0;w2<items.length;w2++){
+        if(items[w2].title.slice(0,60)!==p.itemRef.slice(0,60))continue;
+        var wd=details[items[w2].id]=details[items[w2].id]||{next:null,subtasks:[],updates:[]};
+        var wv=p.value?(' \u2014 '+p.value):'';
+        if(p.decision==='close'){items[w2].pendingComplete=true;wd.updates.push(ds+'|\u2713 closed at the walk'+wv+' \u23f3 pending check-in');}
+        else if(p.decision==='redate'&&/^\d{4}-\d{2}-\d{2}$/.test(p.value||'')){items[w2].due=p.value;wd.updates.push(ds+'|re-dated to '+p.value+' at the walk \u23f3 pending check-in');}
+        else if(p.decision==='watch'){items[w2].status='watch';wd.updates.push(ds+'|moved to Watch at the walk'+wv+' \u23f3 pending check-in');}
+        else wd.updates.push(ds+'|kept at the walk'+wv+' \u23f3 pending check-in');
+        break;}
     }else if(p.type==='complete'&&p.text){
       var tgt=null;
       for(var k=0;k<items.length;k++){if(items[k].title.slice(0,60)===p.text.slice(0,60)){tgt=items[k];break;}}
@@ -7483,10 +7611,57 @@ function applyPendingOverlay(){
   // to remember, and a view added later is filtered by existing.
   ITEMS=items.filter(inProject);ITEM_DETAILS=details;
 }
+// Updates in the vault are mostly written newest-first, but not always. Never trust position:
+// order by date (newest first), ties keep file order. Undated lines go last.
+function updatesNewestFirst(det){
+  var u=(det&&det.updates)||[];
+  return u.map(function(x,i){var d=x.split('|')[0];return {x:x,i:i,d:/^\d{4}-\d{2}-\d{2}$/.test(d)?d:''};})
+    .sort(function(a,b){if(a.d!==b.d)return a.d<b.d?1:-1;return a.i-b.i;}).map(function(o){return o.x;});
+}
+function newestUpdate(det){var u=updatesNewestFirst(det);return u.length?u[0]:null;}
+// ── evidence: where an update came from ────────────────────────────────────────────────────────
+var UPD_META={};
+var CHAN_LABEL={email:'✉ Email',teams:'Teams',onware:'Onware',planner:'Planner',ca:'CA tracker',checkin:'Check-in',site:'Site',meeting:'Meeting',doc:'Document'};
+function chanOf(s){s=String(s||'').toLowerCase();
+  if(/e-?mail|outlook/.test(s))return 'email';if(/\bteams\b|\bchat\b/.test(s))return 'teams';if(/onware|procore/.test(s))return 'onware';
+  if(/planner/.test(s))return 'planner';if(/ca[- ]tracker|ca register|excel/.test(s))return 'ca';
+  if(/check-?in|walkthrough|\bwalk\b/.test(s))return 'checkin';if(/capture|\bsite\b|queue|board/.test(s))return 'site';
+  if(/meeting|\boac\b|minutes|recap/.test(s))return 'meeting';if(/screenshot|\bpdf\b|drawing|markup/.test(s))return 'doc';return '';}
+function updMetaOf(raw){
+  var m={chan:'',who:'',link:''};
+  var t=/\[src::\s*([^\]]*)\]/.exec(raw);if(t)m.chan=chanOf(t[1]);
+  var l=/\[link::\s*([^\]\s]+)\s*\]/.exec(raw)||/(https?:\/\/[^\s)\]]+)/.exec(raw);if(l)m.link=l[1];
+  var bar=raw.indexOf('|');var tx=bar>-1?raw.slice(bar+1):raw;
+  var pm=/^\(([^)]*)\)/.exec(tx);
+  if(pm){var inner=pm[1];if(!m.chan)m.chan=chanOf(inner);
+    var first=inner.split(',')[0].trim();
+    if(first&&!chanOf(first)&&!/^\d/.test(first)&&first.length<40)m.who=first;}
+  return m;}
+// once a chip says who and where, the "(who, channel …):" prefix is noise
+function dropLead(tx,meta){return (meta&&(meta.chan||meta.who))?String(tx).replace(/^\([^)]*\)\s*:?\s*/,''):tx;}
+function srcChip(meta){
+  if(!meta||(!meta.chan&&!meta.link&&!meta.who))return null;
+  var el=document.createElement(meta.link?'a':'span');el.className='src-chip src-'+(meta.chan||'other');
+  if(meta.link){el.href=meta.link;el.target='_blank';el.rel='noopener';}
+  el.textContent=(CHAN_LABEL[meta.chan]||'Source')+(meta.who?' · '+meta.who:'')+(meta.link?' ↗':'');
+  el.title=meta.link?'Open the original':'Where this came from';
+  el.addEventListener('click',function(e){e.stopPropagation();});
+  return el;}
+// a tiny block renderer for the Obsidian program notes: headings, bullets, paragraphs
+function mdBlockInto(el,md){
+  var ul=null;
+  String(md||'').split('\n').forEach(function(line){
+    var ln=line.replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g,'$2').replace(/\[\[([^\]]+)\]\]/g,'$1');
+    var h=/^(#{1,4})\s+(.*)$/.exec(ln),li=/^\s*[-*]\s+(?:\[[ xX]\]\s+)?(.*)$/.exec(ln);
+    if(/^\s*\|/.test(ln)||/^\s*$/.test(ln)){ul=null;return;}
+    if(h){ul=null;if(h[1].length===1)return;var hh=document.createElement(h[1].length===2?'h3':'h4');mdInline(hh,h[2]);el.appendChild(hh);return;}
+    if(li){if(!ul){ul=document.createElement('ul');el.appendChild(ul);}var x=document.createElement('li');mdInline(x,li[1]);ul.appendChild(x);return;}
+    ul=null;var p=document.createElement('p');mdInline(p,ln);el.appendChild(p);});
+  return el;}
 function lastMoveDate(it){
   var det=ITEM_DETAILS[it.id];
   if(det&&det.updates&&det.updates.length){
-    for(var i=det.updates.length-1;i>=0;i--){var d0=det.updates[i].split('|')[0];if(/^\d{4}-\d{2}-\d{2}$/.test(d0))return d0;}
+    var d0=(newestUpdate(det)||'').split('|')[0];if(/^\d{4}-\d{2}-\d{2}$/.test(d0))return d0;
   }
   return it.date||null;
 }
@@ -7599,7 +7774,7 @@ function buildDeltaStrip(){
       var t=document.createElement('span');t.className='radar-title';t.textContent=it.title.length>96?it.title.slice(0,96)+'\u2026':it.title;row.appendChild(t);
       var det=ITEM_DETAILS[it.id];
       if(tag!=='new'&&det&&det.updates&&det.updates.length){
-        var lastU=det.updates[det.updates.length-1];var barI=lastU.indexOf('|');
+        var lastU=newestUpdate(det);var barI=lastU.indexOf('|');
         var utxt=barI>-1?lastU.slice(barI+1):lastU;
         var why=document.createElement('span');why.className='radar-why';why.textContent=utxt.length>110?utxt.slice(0,110)+'\u2026':utxt;row.appendChild(why);
       }
@@ -7683,7 +7858,8 @@ function eventRow(ev,inDrawer){
     body.appendChild(uc);
   }else if(ev.kind==='update'){
     var tl=document.createElement('b');tl.className='ev-item';tl.textContent=ev.itemTitle.slice(0,60);body.appendChild(tl);
-    body.appendChild(document.createTextNode(' \u2014 '+ev.text.slice(0,180)));
+    var _em=UPD_META[ev.date+'|'+ev.text],_ec=srcChip(_em);if(_ec){body.appendChild(document.createTextNode(' '));body.appendChild(_ec);}
+    body.appendChild(document.createTextNode(' \u2014 '+dropLead(ev.text,_em).slice(0,180)));
   }else if(ev.kind==='milestone'){
     body.appendChild(document.createTextNode(ev.itemTitle+' \u2014 '+ev.text.slice(0,120)));
   }else{
@@ -8355,7 +8531,7 @@ function chaseTextFor(it){
   var cl=courtList(it.court);var who=(cl[0]||'there').split(' ')[0];
   var det=ITEM_DETAILS[it.id];var lm=lastMoveDate(it);var age=ageDaysOf(it);
   var lastTxt='';
-  if(det&&det.updates&&det.updates.length){var u=det.updates[det.updates.length-1];var b=u.indexOf('|');lastTxt=cleanUpdateText(b>-1?u.slice(b+1):u);}
+  if(det&&det.updates&&det.updates.length){var u=newestUpdate(det);var b=u.indexOf('|');lastTxt=cleanUpdateText(b>-1?u.slice(b+1):u);}
   var lines=['Hi '+who+' \u2014 following up on: '+it.title+'.'];
   if(lm)lines.push('Last movement was '+lm+(lastTxt?' ('+lastTxt.slice(0,140)+(lastTxt.length>140?'\u2026':'')+')':'')+(age>=5?' \u2014 '+age+' days ago now':'')+'.');
   // This paragraph is pasted to other people, in your name. `blocking` was an internal flag, not a
@@ -14600,8 +14776,232 @@ function buildSheetsView(){ /* merged into the Addenda register */ }
 
 function refreshBoard(){applyPendingOverlay();buildProgramView();buildSheetsView();recalcCounts();applyComputedPriorities();buildFocusPanel();buildTodayFocus();buildRadarPanel();buildMyDay();updateTabCounts();setView(activeViewKey());refreshPins();}
 var RFI_PROGRAMS={'Concourse B (Onware)':{host:'Concourse B',system:'Onware'},'Centralized / PBS (Planner board)':{host:'Centralized / PBS',system:'Planner board'}};
+
+// ── PROJECT HOME ───────────────────────────────────────────────────────────────────────────────
+function _keyProgMap(){var m={};(BASE_ITEMS||[]).concat(window.LANE_ITEMS||[]).forEach(function(i){if(i.pkgKey&&i.program&&!m[i.pkgKey])m[i.pkgKey]=i.program;});return m;}
+function homeCard(title){var c=document.createElement('div');c.className='home-card';var h=document.createElement('h3');h.textContent=title;c.appendChild(h);return c;}
+function homeRow(d,t,n,onClick){var r=document.createElement('div');r.className='home-row'+(onClick?' click':'');
+  if(d!==null){var a=document.createElement('span');a.className='hr-d';a.textContent=d;r.appendChild(a);}
+  var b=document.createElement('span');b.textContent=t;r.appendChild(b);
+  if(n){var c=document.createElement('span');c.className='hr-n';c.textContent=n;r.appendChild(c);}
+  if(onClick)r.addEventListener('click',onClick);return r;}
+function buildHomeView(){
+  var c=document.getElementById('homeView');if(!c)return;c.innerHTML='';
+  var wrap=document.createElement('div');wrap.className='home-wrap';c.appendChild(wrap);
+  var P=(LAST_DATA&&LAST_DATA.projects)||{};
+  if(!PROJECT){
+    var hd=document.createElement('p');hd.className='home-sub';hd.textContent='Pick a project to open its page. Each one is built from its note in the vault and its work on the board.';wrap.appendChild(hd);
+    var g=document.createElement('div');g.className='home-tiles';
+    projectsList().slice().sort(function(a,b){return projectStats(b).n-projectStats(a).n;}).forEach(function(pj){
+      var st=projectStats(pj),t=document.createElement('button');t.type='button';t.className='home-tile';
+      if(P[pj]&&P[pj].color)t.style.borderLeftColor=P[pj].color;if(!st.n)t.style.opacity='0.6';
+      var b=document.createElement('b');b.textContent=pj;t.appendChild(b);
+      var sp=document.createElement('span');sp.textContent=st.n+' open'+(st.late?' · '+st.late+' overdue':'')+(st.soon?' · next '+st.soon:'')+(P[pj]?'':' · no program note yet');t.appendChild(sp);
+      t.addEventListener('click',function(){setProject(pj);setView('home');});g.appendChild(t);});
+    wrap.appendChild(g);return;}
+  var pj=P[PROJECT]||null,st=projectStats(PROJECT);
+  var head=document.createElement('div');head.className='home-head';
+  var dot=document.createElement('span');dot.className='home-dot';dot.style.background=(pj&&pj.color)||'var(--gold)';head.appendChild(dot);
+  var h2=document.createElement('h2');h2.textContent=PROJECT;head.appendChild(h2);wrap.appendChild(head);
+  var sub=document.createElement('p');sub.className='home-sub';
+  sub.textContent=pj?('From the vault note “'+pj.note+'”'+(pj.status?' · '+pj.status:'')):'No program note in the vault yet — add Projects/'+PROJECT+'/'+PROJECT+'.md (see New Project).';
+  wrap.appendChild(sub);
+  var open=(ITEMS||[]).filter(function(i){return i.status!=='completed';});
+  var watch=open.filter(function(i){return i.status==='watch';}).length;
+  var stats=document.createElement('div');stats.className='home-stats';
+  var _mine=open.filter(function(i){return isMine(i)||courtList(i.court).indexOf('You')>-1;}).length;
+  [[st.n,'open'],[st.late,'overdue'],[watch,'watch'],[_mine,'yours']].forEach(function(x){
+    var s2=document.createElement('span');var b=document.createElement('b');b.textContent=x[0];s2.appendChild(b);s2.appendChild(document.createTextNode(x[1]));stats.appendChild(s2);});
+  wrap.appendChild(stats);
+  var grid=document.createElement('div');grid.className='home-grid';wrap.appendChild(grid);
+  // next dates — this project's milestones only
+  var kp=_keyProgMap(),today=isoToday(),dates=[];
+  MILESTONES.forEach(function(m){if((kp[m.key]||'')!==PROJECT)return;
+    (m.rows||[]).forEach(function(r){if(r.status!=='upcoming')return;dates.push({d:r.date,w:r.what,p:(m.package||'').split('[')[0].trim()});});});
+  dates.sort(function(a,b){var x=/^\d{4}/.test(a.d)?a.d:'9999',y=/^\d{4}/.test(b.d)?b.d:'9999';return x<y?-1:x>y?1:0;});
+  var cd=homeCard('Next dates');
+  if(!dates.length)cd.appendChild(homeRow(null,'No upcoming dates in Milestones yet.'));
+  dates.slice(0,7).forEach(function(x){var n=/^\d{4}-\d{2}-\d{2}$/.test(x.d)?daysUntil(x.d):null;
+    cd.appendChild(homeRow(x.d,cleanUpdateText(x.w).slice(0,96),n===null?'':n<0?(-n)+'d over':n===0?'today':'in '+n+'d'));});
+  grid.appendChild(cd);
+  // open work, by package
+  var cw=homeCard('Open work');var byPkg={},order=[];
+  open.forEach(function(i){var k=i.pkg||'General';if(!byPkg[k]){byPkg[k]=[];order.push(k);}byPkg[k].push(i);});
+  if(!order.length)cw.appendChild(homeRow(null,'Nothing open.'));
+  order.forEach(function(k){var hdr=homeRow(null,k,byPkg[k].length+' open');hdr.style.fontWeight='600';cw.appendChild(hdr);
+    byPkg[k].slice(0,6).forEach(function(i){cw.appendChild(homeRow(i.due||'',i.title.slice(0,80),courtList(i.court).join(', ').slice(0,28),function(){openDrawer(i.id);}));});
+    if(byPkg[k].length>6)cw.appendChild(homeRow(null,'+ '+(byPkg[k].length-6)+' more on the Board'));});
+  grid.appendChild(cw);
+  // team
+  var ct=homeCard('Team');var team=(STAKEHOLDERS||[]).filter(function(p){return String(p.projects||'').indexOf(PROJECT)>-1;});
+  if(!team.length)ct.appendChild(homeRow(null,'Nobody lists this project in Stakeholders yet.'));
+  team.sort(function(a,b){return (b.internal?1:0)-(a.internal?1:0);});
+  var _tm=function(p){return homeRow(null,p.name,[p.role,p.org].filter(Boolean).join(' \u00b7 ').slice(0,46));};
+  team.slice(0,10).forEach(function(p){ct.appendChild(_tm(p));});
+  if(team.length>10){var more=document.createElement('details');var ms=document.createElement('summary');
+    ms.textContent='+ '+(team.length-10)+' more';ms.style.cssText='cursor:pointer;font-size:12.5px;color:var(--teal);padding:6px 0;';more.appendChild(ms);
+    team.slice(10).forEach(function(p){more.appendChild(_tm(p));});ct.appendChild(more);}
+  grid.appendChild(ct);
+  // meetings + registers
+  var cm=homeCard('Meetings & registers');
+  ((pj&&pj.meetings)||[]).forEach(function(m){cm.appendChild(homeRow(null,'📅 '+m));});
+  if(!pj||!(pj.meetings||[]).length)cm.appendChild(homeRow(null,'No recurring meetings noted yet.'));
+  var caProg=(LAST_DATA.ca&&LAST_DATA.ca.program)||'Concourse B';
+  if(caProg===PROJECT&&LAST_DATA.ca)cm.appendChild(homeRow(null,'CA register — RFIs and submittals',(LAST_DATA.ca.rows||[]).filter(caIsOpen).length+' open',function(){setView('registers');setRegTab('rfi');}));
+  cm.appendChild(homeRow(null,'Registers — addenda, PCNs, SIs','open',function(){setView('registers');}));
+  grid.appendChild(cm);
+  // the note itself
+  if(pj&&pj.body){var dn=document.createElement('details');dn.className='home-note';
+    var sm=document.createElement('summary');sm.textContent='About this project — the vault note';dn.appendChild(sm);
+    var md=document.createElement('div');md.className='home-md';mdBlockInto(md,pj.body);dn.appendChild(md);wrap.appendChild(dn);}
+}
+// ── WALK MODE ──────────────────────────────────────────────────────────────────────────────────
+var WALK={skip:{},ask:'',count:0};
+function walkList(){
+  var t=isoToday();
+  return (ITEMS||[]).filter(function(i){return i.status!=='completed'&&!i.pendingComplete&&!i.pendingLocal&&!WALK.skip[i.id]&&!walkedToday(i);})
+    .sort(function(a,b){
+      var ao=a.due&&a.due<t?0:1,bo=b.due&&b.due<t?0:1;if(ao!==bo)return ao-bo;
+      var ad=a.due||'9999',bd=b.due||'9999';if(ad!==bd)return ad<bd?-1:1;
+      return (ageDaysOf(b)||0)-(ageDaysOf(a)||0);});}
+function walkedToday(it){var t=isoToday();return readQueue().some(function(p){return p.type==='walk'&&p.itemRef&&p.itemRef.slice(0,60)===it.title.slice(0,60)&&(p.ts||'').slice(0,10)===t;});}
+function walkAnswer(it,dec,val){
+  queueLocally({type:'walk',decision:dec,value:val||'',program:it.program||'',pkg:it.pkg||'',itemRef:it.title,
+    text:dec==='close'?'closed at the walk':dec});
+  WALK.ask='';WALK.count++;QCACHE=null;applyPendingOverlay();if(typeof updateCaptureSummary==='function')updateCaptureSummary();
+  setStatus(dec==='close'?'Closed — it folds into the vault at the next check-in.':dec==='redate'?'Re-dated to '+val+'.':dec==='watch'?'Moved to Watch.':'Kept.');
+  buildWalkView();}
+
+function inboxOpen(){readQueue();return INBOX_Q.filter(function(o){var pg=(o.suggest||{}).program;
+  return !WALK.skip[o.id]&&(!PROJECT||!pg||pg===PROJECT);});}
+function walkBadge(){var b=document.querySelector('#viewToggle button[data-view="walk"]');if(!b)return;
+  var n=INBOX_Q.length;b.innerHTML='Walk'+(n?' <span class="walk-badge">'+n+'</span>':'');
+  b.title=n?(n+' new from the inbox waiting for an answer'):'Walk — the check-in, one open item at a time';}
+function inboxAnswer(o,action,extra){
+  var sg=o.suggest||{};
+  var op={type:'triage',inboxId:o.id,action:action,chan:o.chan,from:o.from,when:o.when,text:o.text,link:o.link,subject:o.subject};
+  if(action==='close'||action==='redate'){op.itemRef=extra.itemRef;op.settled=extra.settled||'';op.due=extra.due||'';
+    var t0=(ITEMS||[]).find(function(i){return i.title===extra.itemRef;});if(t0){op.program=t0.program;op.pkg=t0.pkg;}}
+  if(action==='update'){op.itemRef=extra.itemRef;op.note=extra.note||'';var t=(ITEMS||[]).find(function(i){return i.title===extra.itemRef;});if(t){op.program=t.program;op.pkg=t.pkg;}}
+  if(action==='new'){op.title=extra.title;op.program=extra.program;op.pkg=extra.pkg||'';}
+  queueLocally(op);WALK.ask='';WALK.count++;QCACHE=null;applyPendingOverlay();
+  if(typeof updateCaptureSummary==='function')updateCaptureSummary();
+  setStatus(action==='close'?'Closed with its evidence \u2014 it lands at the next fold.':action==='redate'?'Re-dated to '+(extra.due||'')+'.':action==='ignore'?'Ignored.':action==='new'?'New item queued — it lands in the vault at the next fold.':'Added to the item — it lands at the next fold.');
+  buildWalkView();}
+function renderInboxCard(wrap,o){
+  var sg=o.suggest||{};
+  var card=document.createElement('div');card.className='walk-card walk-inbox';wrap.appendChild(card);
+  var wh=document.createElement('div');wh.className='walk-where';wh.textContent='From the inbox'+(sg.program?' · '+sg.program:'');card.appendChild(wh);
+  var tt=document.createElement('div');tt.className='walk-title';tt.style.cursor='default';tt.textContent=o.subject||'(no subject)';card.appendChild(tt);
+  var mt=document.createElement('div');mt.className='walk-meta';
+  var ch=srcChip({chan:o.chan,who:o.from,link:o.link});if(ch)mt.appendChild(ch);
+  mt.appendChild(document.createTextNode(String(o.when||'').replace('T',' ').slice(0,16)));card.appendChild(mt);
+  if(o.text){var q=document.createElement('div');q.className='walk-quote';q.textContent='“'+o.text+'”';card.appendChild(q);}
+  var sug=document.createElement('div');sug.className='walk-next';
+  sug.textContent='Suggested: '+(sg.action==='close'?('close \u201c'+(sg.itemRef||'').slice(0,80)+'\u201d \u2014 settled: '+(sg.settled||'')):sg.action==='redate'?('re-date \u201c'+(sg.itemRef||'').slice(0,80)+'\u201d to '+(sg.due||'')):sg.action==='update'?('add it to “'+(sg.itemRef||'').slice(0,90)+'”'):sg.action==='new'?('a new item — “'+(sg.title||'').slice(0,90)+'”'+(sg.pkg?' under '+sg.pkg:'')):'nothing to track')+(sg.why?' — '+sg.why:'');
+  card.appendChild(sug);
+  if((sg.checked||[]).length||sg.confidence){var ck=document.createElement('div');ck.className='walk-checked';
+    var ckh=document.createElement('b');ckh.textContent='Checked'+(sg.confidence?' \u00b7 '+sg.confidence+' confidence':'');ck.appendChild(ckh);
+    (sg.checked||[]).forEach(function(c){var li=document.createElement('div');li.textContent='\u2713 '+c;ck.appendChild(li);});card.appendChild(ck);}
+  var btns=document.createElement('div');btns.className='walk-btns';
+  var _bl=[['update','Add to item'],['new','New item'],['ignore','Ignore'],['later','Later']];
+  if(sg.action==='close')_bl.unshift(['close','Close it']);if(sg.action==='redate')_bl.unshift(['redate','Re-date']);
+  _bl.forEach(function(x){
+    var bt=document.createElement('button');bt.type='button';bt.textContent=x[1];
+    if(x[0]===sg.action&&x[0]!=='ignore')bt.className='wb-close';if(WALK.ask===x[0])bt.classList.add('on');
+    bt.addEventListener('click',function(){
+      if(x[0]==='later'){WALK.skip[o.id]=1;WALK.ask='';buildWalkView();return;}
+      if(x[0]==='ignore'){inboxAnswer(o,'ignore',{});return;}
+      WALK.ask=x[0];buildWalkView();});
+    btns.appendChild(bt);});
+  card.appendChild(btns);
+  if(WALK.ask==='close'||WALK.ask==='redate'){
+    var ak=document.createElement('div');ak.className='walk-ask';
+    var iv=document.createElement('input');
+    if(WALK.ask==='redate'){iv.type='date';iv.value=sg.due||'';}else{iv.type='text';iv.value=sg.settled||'';iv.placeholder='What is now true \u2014 the Settled line';}
+    var gk=document.createElement('button');gk.type='button';gk.textContent=WALK.ask==='close'?'Close it':'Set date';
+    gk.addEventListener('click',function(){var v=String(iv.value||'').trim();if(!v){iv.focus();return;}
+      inboxAnswer(o,WALK.ask,WALK.ask==='close'?{itemRef:sg.itemRef,settled:v}:{itemRef:sg.itemRef,due:v});});
+    ak.appendChild(iv);ak.appendChild(gk);card.appendChild(ak);}
+  if(WALK.ask==='update'){
+    var ask=document.createElement('div');ask.className='walk-ask';
+    var sel=document.createElement('select');sel.className='walk-sel';
+    var open=(ITEMS||[]).filter(function(i){return i.status!=='completed'&&!i.pendingLocal;}).sort(function(a,b){return a.title<b.title?-1:1;});
+    open.forEach(function(i){var op2=document.createElement('option');op2.value=i.title;op2.textContent=i.title.slice(0,110);if(i.title===sg.itemRef)op2.selected=true;sel.appendChild(op2);});
+    var note=document.createElement('input');note.type='text';note.placeholder='A note to go with it (optional)';
+    var go=document.createElement('button');go.type='button';go.textContent='Add it';
+    go.addEventListener('click',function(){inboxAnswer(o,'update',{itemRef:sel.value,note:String(note.value||'').trim()});});
+    ask.appendChild(sel);ask.appendChild(note);ask.appendChild(go);card.appendChild(ask);}
+  if(WALK.ask==='new'){
+    var ask2=document.createElement('div');ask2.className='walk-ask';
+    var ti=document.createElement('input');ti.type='text';ti.value=sg.title||o.subject||'';ti.placeholder='Title — the question or the job';
+    var ps=document.createElement('select');ps.className='walk-sel';
+    var pk={};(BASE_ITEMS||[]).forEach(function(i){if(i.program){(pk[i.program]=pk[i.program]||{})[i.pkg||'']=1;}});
+    Object.keys(pk).sort().forEach(function(pg){Object.keys(pk[pg]).sort().forEach(function(pkg){
+      var op3=document.createElement('option');op3.value=pg+'||'+pkg;op3.textContent=pg+(pkg?' › '+pkg:'');
+      if(pg===(sg.program||PROJECT)&&pkg===(sg.pkg||''))op3.selected=true;ps.appendChild(op3);});});
+    var go2=document.createElement('button');go2.type='button';go2.textContent='Make it';
+    go2.addEventListener('click',function(){var t=String(ti.value||'').trim();if(!t){ti.focus();return;}
+      var pp=ps.value.split('||');inboxAnswer(o,'new',{title:t,program:pp[0],pkg:pp[1]||''});});
+    ask2.appendChild(ti);ask2.appendChild(ps);ask2.appendChild(go2);card.appendChild(ask2);}
+}
+function buildWalkView(){
+  var c=document.getElementById('walkView');if(!c)return;c.innerHTML='';
+  var wrap=document.createElement('div');wrap.className='walk-wrap';c.appendChild(wrap);
+  var all=(ITEMS||[]).filter(function(i){return i.status!=='completed'&&!i.pendingLocal;});
+  var left=walkList(),doneN=all.length-left.length;
+  var top=document.createElement('div');top.className='walk-top';
+  var b=document.createElement('b');b.textContent=left.length?(left.length+' to walk'):'All walked';top.appendChild(b);
+  var s2=document.createElement('span');s2.className='home-sub';s2.style.margin='0';
+  s2.textContent=(PROJECT||'All projects')+' · overdue first, then by date, then the quietest · your answers wait in the check-in queue until the fold';top.appendChild(s2);
+  wrap.appendChild(top);
+  var bar=document.createElement('div');bar.className='walk-bar';var bi=document.createElement('i');bi.style.width=(all.length?Math.round(100*doneN/all.length):100)+'%';bar.appendChild(bi);wrap.appendChild(bar);
+  if(!syncWho()){var w=document.createElement('p');w.className='walk-done';w.textContent='Pick who you are at the top first — every answer is stamped with your name.';wrap.appendChild(w);}
+  var _ib=inboxOpen();
+  if(_ib.length){b.textContent=_ib.length+' new from the inbox'+(left.length?' \u00b7 then '+left.length+' to walk':'');
+    renderInboxCard(wrap,_ib[0]);
+    if(WALK.count){var dn0=document.createElement('p');dn0.className='walk-done';dn0.textContent=WALK.count+' answered this session \u2014 they are in the check-in queue.';wrap.appendChild(dn0);}
+    return;}
+  if(!left.length){var e=document.createElement('p');e.className='walk-done';
+    e.textContent='Nothing left to walk here. Copy for check-in on the Now tab, or let the hourly fold pick the answers up.';wrap.appendChild(e);return;}
+  var it=left[0],det=ITEM_DETAILS[it.id]||{};
+  var card=document.createElement('div');card.className='walk-card';wrap.appendChild(card);
+  var wh=document.createElement('div');wh.className='walk-where';wh.textContent=[it.program,it.pkg].filter(Boolean).join(' › ');card.appendChild(wh);
+  var tt=document.createElement('div');tt.className='walk-title';tt.textContent=it.title;tt.title='Open the full card';tt.addEventListener('click',function(){openDrawer(it.id);});card.appendChild(tt);
+  var age=ageDaysOf(it),dn=it.due?daysUntil(it.due):null;
+  var mt=document.createElement('div');mt.className='walk-meta';
+  mt.textContent=['on '+(courtList(it.court).join(', ')||'nobody'),it.due?('due '+it.due+(dn<0?' ('+(-dn)+'d over)':dn===0?' (today)':' (in '+dn+'d)')):'no due date',age!==null?('last moved '+age+'d ago'):'',it.status==='watch'?'watch':''].filter(Boolean).join(' · ');
+  card.appendChild(mt);
+  if(det.next){var nx=document.createElement('div');nx.className='walk-next';nx.textContent='Next: '+cleanUpdateText(det.next);card.appendChild(nx);}
+  var ev=document.createElement('div');ev.className='walk-ev';
+  var ups=updatesNewestFirst(det).slice(0,3);
+  if(!ups.length){var ne=document.createElement('div');ne.className='we';ne.textContent='No updates recorded — nothing to go on but the title.';ev.appendChild(ne);}
+  ups.forEach(function(u){var bar2=u.indexOf('|'),ds=bar2>-1?u.slice(0,bar2):'',tx=bar2>-1?u.slice(bar2+1):u;
+    var r=document.createElement('div');r.className='we';var d=document.createElement('span');d.className='we-d';d.textContent=ds;r.appendChild(d);
+    var ch=srcChip(UPD_META[u]);if(ch)r.appendChild(ch);r.appendChild(document.createTextNode(cleanUpdateText(dropLead(tx,UPD_META[u])).slice(0,280)));ev.appendChild(r);});
+  card.appendChild(ev);
+  var btns=document.createElement('div');btns.className='walk-btns';
+  var asks={close:['What settled it?','Close it'],keep:['Anything new? (optional)','Keep it'],redate:['',''],watch:['Why watch? (optional)','Move to Watch']};
+  [['close','Close','wb-close'],['keep','Keep',''],['redate','Re-date',''],['watch','Watch',''],['skip','Skip','']].forEach(function(x){
+    var bt=document.createElement('button');bt.type='button';bt.textContent=x[1];if(x[2])bt.className=x[2];if(WALK.ask===x[0])bt.classList.add('on');
+    bt.addEventListener('click',function(){if(x[0]==='skip'){WALK.skip[it.id]=1;WALK.ask='';buildWalkView();return;}WALK.ask=x[0];buildWalkView();});
+    btns.appendChild(bt);});
+  card.appendChild(btns);
+  if(WALK.ask){var ask=document.createElement('div');ask.className='walk-ask';var inp=document.createElement('input');
+    if(WALK.ask==='redate'){inp.type='date';inp.value=it.due||'';}else{inp.type='text';inp.placeholder=asks[WALK.ask][0];}
+    var go=document.createElement('button');go.type='button';go.textContent=WALK.ask==='redate'?'Set date':asks[WALK.ask][1];
+    var fire=function(){var v=String(inp.value||'').trim();if(WALK.ask==='redate'&&!/^\d{4}-\d{2}-\d{2}$/.test(v)){inp.focus();return;}
+      if(WALK.ask==='close'&&!v){inp.placeholder='One line on what settled it — it becomes the Settled line';inp.focus();return;}walkAnswer(it,WALK.ask,v);};
+    go.addEventListener('click',fire);inp.addEventListener('keydown',function(e){if(e.key==='Enter')fire();});
+    ask.appendChild(inp);ask.appendChild(go);card.appendChild(ask);setTimeout(function(){try{inp.focus();}catch(e){}},0);}
+  if(WALK.count){var dn2=document.createElement('p');dn2.className='walk-done';dn2.textContent=WALK.count+' answered this session — they are in the check-in queue.';wrap.appendChild(dn2);}
+}
 var LAST_DATA={};
-function boot(d){LAST_DATA=d;MILESTONES=d.milestones||[];STAKEHOLDERS=d.stakeholders||[];ORGANISATIONS=d.organisations||[];renderSessionData(d);
+function boot(d){LAST_DATA=d;
+  // provenance tags are for the generator; the reader gets a chip. Read them, then strip them.
+  UPD_META={};Object.keys(d.details||{}).forEach(function(k){var u=d.details[k]&&d.details[k].updates;if(u)d.details[k].updates=u.map(function(x){
+    var raw=String(x);var c=raw.replace(/\s*\[(src|link)::\s*[^\]]*\]/g,'');UPD_META[c]=updMetaOf(raw);return c;});});
+  FOLDED={};(d.folded||[]).forEach(function(i){FOLDED[i]=1;});QCACHE=null;MILESTONES=d.milestones||[];STAKEHOLDERS=d.stakeholders||[];ORGANISATIONS=d.organisations||[];renderSessionData(d);
   var _all=(d.items||[]).map(function(it){var m=RFI_PROGRAMS[it.program];if(m){it.program=m.host;it.rfiSystem=m.system;}return it;});
   // A laned item comes from a side-list source file — a punch list keyed to a drawing sheet rather
   // than to a question. Splitting here, once, is what keeps it off every existing surface: the board,
