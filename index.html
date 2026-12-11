@@ -507,6 +507,12 @@ select.pl-in{cursor:pointer}
   .altgroup-head{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;padding-left:10px;border-left:4px solid var(--gold);}
   .altgroup-head .name{font-weight:650;font-size:15.5px;}
   .altgroup-head .counts{font-size:12px;color:var(--muted);}
+  .altgroup-head{cursor:pointer;user-select:none;}
+  .altgroup-head::before{content:'\25BE';display:inline-block;width:12px;color:var(--muted);font-size:12px;transition:transform .15s;}
+  .altgroup.shut>.altgroup-head::before{transform:rotate(-90deg);}
+  .altgroup.shut>:not(.altgroup-head){display:none !important;}
+  .altgroup.shut{margin-bottom:8px;}
+  .altgroup-head:hover .name{text-decoration:underline dotted;}
   body.priority-mode .item[data-pri-computed="high"]{border-left-width:6px;margin-left:9px;}
   body.priority-mode .item[data-pri-computed="med"]{border-left-width:3px;margin-left:12px;}
   body.priority-mode .item[data-pri-computed="low"]{border-left-width:1px;margin-left:14px;}
@@ -4788,7 +4794,7 @@ function toggleMyCourtFilter(){var e=document.getElementById('myCourtBtn');if(e)
 function toggleShowCompleted(){document.body.classList.toggle('show-completed',document.getElementById('showCompletedToggle').checked);recalcCounts();}
 function toggleUrgencyColors(){var on=document.getElementById('urgencyToggle').checked;document.body.classList.toggle('priority-mode',on);var k=document.getElementById('priKey');if(k)k.style.display=on?'':'none';}
 function onProgramHeadClick(e){var prog=e.currentTarget.closest('.program');if(prog)prog.classList.toggle('collapsed');}
-function toggleCollapseAll(){var collapse=document.getElementById('collapseAllToggle').checked;document.querySelectorAll('#programView>.program').forEach(function(p){p.classList.toggle('collapsed',collapse);});document.querySelectorAll('#programView details.pkg').forEach(function(d){d.open=!collapse;});}
+function toggleCollapseAll(){var collapse=document.getElementById('collapseAllToggle').checked;document.querySelectorAll('.altgroup').forEach(function(g){var k=groupKey(g);if(!k)return;g.classList.toggle('shut',collapse);GROUP_SHUT[k]=collapse?1:0;});saveGroupShut();document.querySelectorAll('#programView>.program').forEach(function(p){p.classList.toggle('collapsed',collapse);});document.querySelectorAll('#programView details.pkg').forEach(function(d){d.open=!collapse;});}
 
 // "13 item(s)" is a machine apologising for not knowing English. It costs one function to stop.
 function n_(n,one,many){return n+' '+(n===1?one:(many||one+'s'));}
@@ -14996,6 +15002,28 @@ function buildWalkView(){
     ask.appendChild(inp);ask.appendChild(go);card.appendChild(ask);setTimeout(function(){try{inp.focus();}catch(e){}},0);}
   if(WALK.count){var dn2=document.createElement('p');dn2.className='walk-done';dn2.textContent=WALK.count+' answered this session — they are in the check-in queue.';wrap.appendChild(dn2);}
 }
+
+// ── foldable groups ────────────────────────────────────────────────────────────────────────────
+var GROUP_SHUT={};try{GROUP_SHUT=JSON.parse(localStorage.getItem('wt-group-shut')||'{}')||{};}catch(e){GROUP_SHUT={};}
+function saveGroupShut(){try{localStorage.setItem('wt-group-shut',JSON.stringify(GROUP_SHUT));}catch(e){}}
+function groupKey(g){var h=g&&g.querySelector(':scope>.altgroup-head');if(!h)return '';
+  var nm=h.querySelector('.name');var v=g.closest('[id$="View"]');
+  return (v?v.id:'')+'|'+String((nm||h).textContent||'').split(' — ')[0].trim();}
+function applyGroupShut(root){(root||document).querySelectorAll('.altgroup').forEach(function(g){
+  if(g.dataset.foldSeen)return;g.dataset.foldSeen='1';var k=groupKey(g);if(!k)return;
+  var dflt=k.indexOf('courtView|')===0?1:0;var st=(k in GROUP_SHUT)?GROUP_SHUT[k]:dflt;
+  g.classList.toggle('shut',!!st);
+  var h=g.querySelector(':scope>.altgroup-head');if(h){h.setAttribute('role','button');h.setAttribute('aria-expanded',st?'false':'true');
+    h.title=h.title||'Click to fold or unfold';}});}
+document.addEventListener('click',function(e){
+  var h=e.target.closest&&e.target.closest('.altgroup-head');if(!h)return;
+  if(e.target.closest('.person-link,a,button,input,select'))return;
+  var g=h.parentElement;if(!g||!g.classList.contains('altgroup'))return;
+  var shut=!g.classList.contains('shut');g.classList.toggle('shut',shut);h.setAttribute('aria-expanded',shut?'false':'true');
+  var k=groupKey(g);if(k){GROUP_SHUT[k]=shut?1:0;saveGroupShut();}});
+if(typeof MutationObserver==='function'){new MutationObserver(function(ms){
+  for(var i=0;i<ms.length;i++){if(ms[i].addedNodes&&ms[i].addedNodes.length){applyGroupShut();return;}}})
+  .observe(document.documentElement,{childList:true,subtree:true});}
 var LAST_DATA={};
 function boot(d){LAST_DATA=d;
   // provenance tags are for the generator; the reader gets a chip. Read them, then strip them.
